@@ -19,7 +19,7 @@ Acesse: https://garotodochocolate.github.io/vemdezap/ferramentas.html (depende d
 | Precificação e controle de vendas | EBOOK_01_PRECIFICACAO_E_CONTROLE_DE_VENDAS.md | Rascunho editorial criado; precisa revisão final e diagramação |
 | Marketing de conteúdo | EBOOK_02_MARKETING_DE_CONTEUDO_E_VENDAS.md | Rascunho editorial criado; precisa revisão final e diagramação |
 | Produtos digitais e loja online | EBOOK_03_PRODUTOS_DIGITAIS_E_LOJA_ONLINE.md | Rascunho editorial criado; precisa revisão final e diagramação |
-| Biblioteca de prompts IA | ../PROMPTS/BIBLIOTECA_DE_PROMPTS_IA.md | Biblioteca criada; precisa testar prompts |
+| Biblioteca de prompts IA | ../PROMPTS/BIBLIOTECA_DE_PROMPTS_IA.md | Biblioteca criada; precisa testar prompts |\n| Prompts de vídeo e anúncios | ../PROMPTS/PROMPTS_DE_VIDEO_E_ANUNCIOS.md | 10 prompts e 3 roteiros criados; precisam ser testados nas ferramentas |\n| Quadro operacional dos 19 agentes | ../AGENTES/QUADRO_OPERACIONAL_DOS_19_AGENTES.md | Papéis e entregas documentados; execução depende de configuração |
 
 ## Produto comercial já cadastrado segundo informação anterior do projeto
 
