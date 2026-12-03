@@ -71,6 +71,15 @@ jobs:
             ("18 — Métrica | Dados e Desempenho", "Define KPIs, instrumentação, análise e interpretação sem inventar números."),
             ("19 — Ponte | Parcerias e Comunidade", "Desenvolve parcerias, comunidade, indicação e colaboração com consentimento.")
           ]
+          PROFILE_FILES = {
+            "01": "01-atlas.md", "02": "02-nexo.md", "03": "03-prisma.md",
+            "04": "04-delta.md", "05": "05-byte.md", "06": "06-viral.md",
+            "07": "07-vertice.md", "08": "08-guardiao.md", "09": "09-fluxo.md",
+            "10": "10-balanco.md", "11": "11-luma.md", "12": "12-radar.md",
+            "13": "13-pulso.md", "14": "14-frame.md", "15": "15-clareza.md",
+            "16": "16-orbita.md", "17": "17-amparo.md", "18": "18-metrica.md",
+            "19": "19-ponte.md"
+          }
           FILTERS = {
             "estrategia-e-vendas": [0,1,5,6,7,8,9,11,15,16,17],
             "produto-e-planilhas": [0,2,3,4,7,8,9,10,16,17],
@@ -118,10 +127,15 @@ jobs:
           prior = []
           for i, (name, role) in enumerate(AGENTS, 1):
               context = "\n\n".join(prior[-8:]) or "Nenhuma análise anterior."
+              profile_id = name.split(" — ", 1)[0].split(" ", 1)[0]
+              profile_file = pathlib.Path("AGENTES/ESPECIALISTAS") / PROFILE_FILES[profile_id]
+              profile_text = profile_file.read_text(encoding="utf-8")
               prompt = f"""
           PROJETO: IMPÉRIO DIGITAL PRO
           ESPECIALISTA: {name}
           ESCOPO: {role}
+          PERFIL INDIVIDUAL OFICIAL (seguir missão, entregáveis e limites):
+          {profile_text}
           OBJETIVO DO TRABALHO: {TASK}
 
           CONTEXTO E DECISÕES ANTERIORES (use criticamente; corrija contradições):
@@ -140,8 +154,9 @@ jobs:
           Responda em português brasileiro, com profundidade profissional e foco na tarefa.
           """
               answer = ask(
-                "Você é um especialista sênior. Seja preciso, crítico, prático e completo. "
-                "Não invente fatos, pesquisas, vendas, fontes ou resultados. Não revele segredos.",
+                "Você é um especialista sênior. Siga o perfil individual fornecido como instrução de função. "
+                "Seja preciso, crítico, prático e completo. Não invente fatos, pesquisas, vendas, fontes ou resultados. "
+                "Não revele segredos.\\n\\n" + profile_text,
                 prompt, 1600)
               section = f"### {name}\n\n{answer}"
               report += ["", section]
