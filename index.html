@@ -1,143 +1,65 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="VendeZap: produtos digitais e ferramentas práticas para pequenos negócios e criadores.">
-<title>VendeZap | Ecossistema Digital - Versão 2</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="VendeZap — ferramentas digitais, organização e materiais práticos para pequenos negócios e criadores.">
+<title>VendeZap — Ideias que viram negócio</title>
 <style>
-:root{--bg:#f5f6f8;--ink:#202a3a;--navy:#172033;--navy2:#263653;--gold:#c6a66b;--muted:#687386;--line:#e5e8ee;--green:#176b4a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.55}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{background:var(--navy);color:white;padding:17px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.14em}.brand i{font-style:normal;color:var(--gold)}nav{display:flex;gap:20px;font-size:.9rem;color:#d6deeb}
-.hero{background:linear-gradient(130deg,#172033,#2b3c5b);color:white;padding:74px 0 68px}.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#e5c98f}.hero h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.02;max-width:820px;margin:15px 0}.hero p{max-width:690px;color:#d5ddeb;font-size:1.08rem}.btn{display:inline-block;background:var(--gold);color:#172033;font-weight:850;padding:13px 20px;border-radius:10px;margin-top:18px}
-section{padding:48px 0}.heading{max-width:700px;margin-bottom:24px}.heading h2{color:var(--navy);font-size:2rem;margin:0 0 8px}.heading p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 25px #17203308}.icon{width:43px;height:43px;border-radius:12px;background:#f3eee4;display:grid;place-items:center;font-size:1.3rem}.card h3{margin:14px 0 6px;color:var(--navy)}.card p{font-size:.93rem;color:var(--muted);margin:0 0 13px}.tag{display:inline-block;border-radius:20px;background:#eef1f5;color:#526075;padding:4px 9px;font-size:.72rem;font-weight:800}.tag.live{background:#e5f3ec;color:#176b4a}.tag.plan{background:#fff4dc;color:#805b1a}.card ul{padding-left:18px;color:#4e596a;font-size:.88rem}.dark{background:var(--navy);color:white}.dark .heading h2{color:white}.dark .heading p{color:#c7d0df}.product{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}.productbox{background:linear-gradient(145deg,#101a2d,#34445f);color:white;border-radius:17px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.productbox h3{font-size:2.1rem;line-height:1.08;max-width:400px;margin:12px 0}.productbox .gold{color:#e5c98f;font-size:.75rem;letter-spacing:.15em;font-weight:850}.price{font-size:2rem;font-weight:900;color:var(--green)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:24px}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.step b{color:var(--navy)}.n{font-size:1.3rem;font-weight:900;color:var(--gold)}.notice{background:#fff7e8;border:1px solid #eeddb8;color:#644d20;border-radius:12px;padding:15px;font-size:.9rem}.foot{background:#111a2b;color:#cbd4e2;padding:28px 0;font-size:.85rem}
-@media(max-width:800px){nav{display:none}.grid{grid-template-columns:1fr 1fr}.product{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:55px 0}}
-
-.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:.84rem;font-weight:800;color:var(--navy)}
-.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
-.field small{color:var(--muted);font-size:.75rem}
-.calc-result{background:var(--navy);ciolor:#fff;border-radius:15px;padding:22px}
-.calc-result .muted{color:#c7d0df;font-size:.88rem}
-.calc-price{font-size:2.25rem;font-weight:900;color:#e5c98f;margin:4px 0 14px}
-.calc-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff20;font-size:.9rem}
-.calc-line:last-child{border:0}
-.calc-error{color:#8a2e24;background:#fff0ed;border:1px solid #f1c3bb;padding:10px;border-radius:9px;font-size:.85rem;display:none;margin-top:12px}
-.calc-note{font-size:.8rem;color:var(--muted);margin-top:12px}
-.copy-btn{border:0;cursor:pointer;font:inherit}
-@media(max-width:650px){.calc-wrap{grid-template-columns:1fr}.calc-fields{grid-template-columns:1fr}}
-
-</style></head>
+:root{--bg:#080e19;--panel:#111b2b;--panel2:#16243a;--ink:#f5f7fb;--muted:#a8b4c7;--gold:#e6bd72;--gold2:#f6d99f;--line:#ffffff16;--green:#77d6b0;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080e19eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.13em;font-size:1.04rem}.brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;color:#101827;background:linear-gradient(145deg,var(--gold2),#b98539);box-shadow:0 5px 24px #e6bd7230;font-size:1.1rem}.brand span:last-child{color:var(--gold)}.links{display:flex;gap:27px;color:#c4cede;font-size:.9rem}.links a:hover{color:var(--gold2)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),#c89449);color:#121a28;font-weight:850;box-shadow:0 8px 26px #c8944930;transition:transform .2s,box-shadow .2s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px #c8944950}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{position:relative;overflow:hidden;padding:94px 0 86px;background:radial-gradient(ellipse at 82% 38%,#b9853920,transparent 36%),radial-gradient(ellipse at 10% 90%,#286b6740,transparent 38%),linear-gradient(125deg,#0b1423,#101b2d 58%,#0b1321)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent)}.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;font-weight:900}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 13px var(--green)}h1{font-size:clamp(2.7rem,6vw,5.4rem);line-height:.99;letter-spacing:-.055em;margin:20px 0 23px;max-width:720px}h1 em{font-style:normal;color:var(--gold2)}.lead{font-size:1.12rem;color:#c0ccdc;max-width:650px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn.secondary{background:#ffffff0c;color:#f5f7fb;border:1px solid #ffffff25;box-shadow:none}.micro{font-size:.83rem;color:#8492a8;margin-top:18px}
+.visual{position:relative;min-height:390px;display:grid;place-items:center}.orbit{position:absolute;width:min(390px,90%);aspect-ratio:1;border:1px solid #e6bd724d;border-radius:50%;box-shadow:0 0 90px #e6bd7214,inset 0 0 70px #e6bd720b;animation:spin 34s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #e6bd7228;border-radius:50%;inset:27px}.orbit:after{inset:58px}.core{position:relative;width:260px;height:300px;border:1px solid #e6bd7255;border-radius:28px;background:linear-gradient(150deg,#1c2a40ed,#0a111df5);box-shadow:0 28px 80px #0008;transform:rotate(-5deg);display:flex;flex-direction:column;justify-content:space-between;padding:25px;animation:float 5s ease-in-out infinite}.core-top{font-size:.68rem;letter-spacing:.2em;color:var(--gold2);font-weight:900}.core-title{font-size:2.25rem;font-weight:950;line-height:.95;letter-spacing:-.06em}.core-title span{color:var(--gold2)}.bars{height:64px;display:flex;align-items:end;gap:8px}.bars i{display:block;flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--gold2),#a86c2d);animation:grow 1.4s ease both}.bars i:nth-child(1){height:25%}.bars i:nth-child(2){height:43%;animation-delay:.12s}.bars i:nth-child(3){height:58%;animation-delay:.24s}.bars i:nth-child(4){height:76%;animation-delay:.36s}.bars i:nth-child(5){height:100%;animation-delay:.48s}.float-tag{position:absolute;padding:11px 15px;border:1px solid #ffffff20;border-radius:13px;background:#111d2de8;box-shadow:0 12px 35px #0005;color:#dce5f2;font-size:.82rem;animation:float 4s ease-in-out infinite}.float-tag b{color:var(--gold2)}.tag-one{top:37px;right:0}.tag-two{bottom:38px;left:0;animation-delay:-2s}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d1625}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 0}.trust-item{display:flex;gap:12px;align-items:center;color:#c2ccda;font-size:.9rem}.trust-item strong{display:block;color:white;font-size:.95rem}.trust-icon{width:37px;height:37px;border-radius:11px;background:#e6bd7215;color:var(--gold2);display:grid;place-items:center}
+section{padding:84px 0}.section-head{max-width:710px;margin-bottom:34px}.kicker{color:var(--gold2);font-weight:900;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.045em;line-height:1.05;margin:12px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#142136,#0f1928);transition:transform .25s,border-color .25s,background .25s}.card:hover{transform:translateY(-6px);border-color:#e6bd726b;background:linear-gradient(145deg,#1a2a43,#111d30)}.card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#e6bd7217;color:var(--gold2);font-size:1.35rem}.card h3{margin:17px 0 7px;font-size:1.16rem}.card p{margin:0;color:var(--muted);font-size:.93rem}.status{display:inline-flex;margin-top:18px;padding:5px 9px;border-radius:30px;font-size:.7rem;font-weight:850;letter-spacing:.05em;background:#ffffff0d;color:#c4cede}.status.ready{color:#a8e6cb;background:#77d6b01b}
+.product{background:linear-gradient(125deg,#121f32,#0d1726);border:1px solid #e6bd7235;border-radius:26px;padding:clamp(25px,5vw,55px);display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;overflow:hidden;position:relative}.product:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-100px;top:-170px;background:#e6bd7210;filter:blur(10px)}.product h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.02;letter-spacing:-.04em;margin:13px 0}.product p{color:#bac7d8}.product-art{min-height:270px;border-radius:20px;background:radial-gradient(circle at 50% 35%,#d6a44c40,transparent 44%),linear-gradient(145deg,#0a1220,#1c2a40);border:1px solid #e6bd7248;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;position:relative}.crown{font-size:3.3rem;filter:drop-shadow(0 0 20px #e6bd7260)}.product-art strong{font-size:2.1rem;line-height:.95;margin:12px 0}.product-art strong span{color:var(--gold2)}.product-art small{color:#c5cfdd;letter-spacing:.17em;font-weight:800;font-size:.65rem}
+.tool{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}.tool-info,.calculator{border:1px solid var(--line);border-radius:20px;padding:27px;background:var(--panel)}.tool-info p{color:var(--muted)}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#c8d2e0;font-size:.8rem;font-weight:750;margin-bottom:6px}.field input{width:100%;background:#0a1321;border:1px solid #ffffff20;border-radius:10px;padding:12px;color:white;outline:none}.field input:focus{border-color:var(--gold)}.result{margin-top:18px;padding:20px;border-radius:15px;background:linear-gradient(130deg,#1d3048,#101a2b)}.result small{color:#b7c4d6}.result strong{display:block;color:var(--gold2);font-size:2.2rem;line-height:1.3}.result-line{display:flex;justify-content:space-between;border-top:1px solid #ffffff18;padding:8px 0;color:#c4cede;font-size:.88rem}.disclaimer{font-size:.75rem;color:#8593a8;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:22px;border-radius:17px;border:1px solid var(--line);background:#101a2a}.step-num{color:var(--gold2);font-size:1.6rem;font-weight:950}.step h3{margin:7px 0}.step p{margin:0;color:var(--muted);font-size:.9rem}
+.final-cta{text-align:center;padding:60px 25px;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#e6bd7220,transparent 55%),#111d2d;border:1px solid #e6bd7233}.final-cta h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0}.final-cta p{color:var(--muted);max-width:600px;margin:0 auto 22px}
+footer{padding:35px 0;border-top:1px solid var(--line);color:#8997aa;font-size:.84rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot b{color:#e8edf5;letter-spacing:.12em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(-3deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes grow{from{height:0}} 
+@media(max-width:850px){.hero-grid,.product,.tool{grid-template-columns:1fr}.visual{min-height:340px}.cards{grid-template-columns:repeat(2,1fr)}.links{gap:15px}.links a:nth-child(3){display:none}}
+@media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:#0b1423;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a:nth-child(3){display:block}.nav-cta{display:none}.menu{display:block}.hero{padding:64px 0 45px}.hero-grid{gap:12px}h1{font-size:clamp(2.65rem,13vw,4rem)}.visual{min-height:300px}.core{width:220px;height:260px}.core-title{font-size:1.9rem}.float-tag{font-size:.72rem}.trust-grid{grid-template-columns:1fr;gap:13px}.trust-item{font-size:.83rem}section{padding:62px 0}.cards,.steps{grid-template-columns:1fr}.product{padding:23px}.product-art{min-height:230px}.field-grid{grid-template-columns:1fr}.tool-info,.calculator{padding:21px}.foot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><div class="brand">VENDE<i>ZAP</i></div><nav><a href="#solucoes">Soluções</a><a href="#digital">Produtos digitais</a><a href="#ia">IA Studio</a><a href="#ferramentas">Ferramentas</a><a href="#plano">Nossa evolução</a></nav></div></header>
-<div class="hero"><div class="wrap"><div class="eyebrow">Um ecossistema para empreender e criar</div><h1>Seu negócio. Suas ferramentas. Suas próximas ideias.</h1><p>Uma plataforma que reúne produtos digitais, vitrines online, organização de negócios e ferramentas inteligentes para pequenos empreendedores e criadores.</p><a class="btn" href="#solucoes">Explorar o VendeZap</a></div></div>
-<main>
-<section id="solucoes"><div class="wrap"><div class="heading"><h2>Um lugar. Várias soluções.</h2><p>Organizamos nossas ideias anteriores em módulos que podem crescer sem transformar a plataforma em um amontoado de funções.</p></div>
-<div class="grid">
-<article class="card"><div class="icon">🛍️</div><span class="tag live">Conceito principal</span><h3>VendeZap Store</h3><p>Uma vitrine digital simples para pequenos negócios venderem e receberem pedidos.</p><ul><li>Catálogo de produtos</li><li>Pedidos pelo WhatsApp</li><li>Gestão básica de pedidos</li><li>Cupons e identidade da loja</li></ul></article>
-<article class="card" id="ia"><div class="icon">✦</div><span class="tag plan">Planejado</span><h3>Wolf AI Studio</h3><p>Inspirado no Wolf Jarvis: ferramentas assistidas por IA para criar e organizar conteúdo digital.</p><ul><li>Ideias e roteiros de vídeos</li><li>Textos e descrições de produtos</li><li>Briefings de sites e aplicativos</li><li>Assistentes por tarefa</li></ul></article>
-<article class="card" id="digital"><div class="icon">📦</div><span class="tag live">Primeiro produto criado</span><h3>VendeZap Digital</h3><p>Uma loja de materiais digitais originais para quem empreende e cria conteúdo.</p><ul><li>Kits de redes sociais</li><li>Planilhas e calculadoras</li><li>Guias e modelos editáveis</li><li>Materiais para criadores</li></ul></article>
-<article class="card"><div class="icon">📊</div><span class="tag plan">Em planejamento</span><h3>Finance & Business</h3><p>Ferramentas para acompanhar a rotina financeira e comercial de pequenos negócios.</p><ul><li>Vendas e despesas</li><li>Estoque e precificação</li><li>Orçamentos</li><li>Indicadores simples</li></ul></article>
-<article class="card"><div class="icon">🏗️</div><span class="tag plan">Linha especializada futura</span><h3>Build & Property</h3><p>Parte das ideias da plataforma de construção e imóveis, convertida em recursos úteis.</p><ul><li>Planilhas de materiais e custos</li><li>Modelos de orçamento de obra</li><li>Organização de etapas</li><li>Guias de planejamento</li></ul></article>
-<article class="card"><div class="icon">🎓</div><span class="tag plan">Planejado</span><h3>VendeZap Academy</h3><p>Aprendizagem prática para quem quer começar a empreender e usar ferramentas digitais.</p><ul><li>IA para iniciantes</li><li>Programação básica</li><li>Marketing e conteúdo</li><li>Guias de inclusão e acessibilidade</li></ul></article>
+<header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="VendeZap início"><span class="brand-mark">V</span><span>VENDE<span>ZAP</span></span></a><nav class="links" id="links"><a href="#solucoes">Soluções</a><a href="#produto">Produto digital</a><a href="#calculadora">Calculadora</a><a href="#sobre">Como funciona</a></nav><a class="nav-cta" href="#produto">Conhecer o projeto <span>↗</span></a><button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></header>
+<main id="inicio">
+<section class="hero"><div class="wrap hero-grid"><div class="reveal"><div class="eyebrow"><i class="dot"></i> Um ecossistema para quem faz acontecer</div><h1>Ideias boas merecem virar <em>negócios.</em></h1><p class="lead">O VendeZap reúne materiais digitais e ferramentas práticas para ajudar pequenos empreendedores e criadores a organizar, divulgar e desenvolver seus projetos.</p><div class="actions"><a class="btn" href="#solucoes">Explorar soluções <span>→</span></a><a class="btn secondary" href="#calculadora">Usar calculadora</a></div><p class="micro">Simples para começar. Construído para evoluir.</p></div><div class="visual reveal"><div class="orbit"></div><div class="core"><div class="core-top">VENDEZAP • DIGITAL</div><div class="core-title">IDEIA.<br><span>PLANO.</span><br>RESULTADO.</div><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="float-tag tag-one">✦ <b>Crie</b> com intenção</div><div class="float-tag tag-two">↗ <b>Organize</b> seu próximo passo</div></div></div></section>
+<div class="trust"><div class="wrap trust-grid"><div class="trust-item"><span class="trust-icon">✦</span><div><strong>Materiais práticos</strong>Para sair da ideia e começar</div></div><div class="trust-item"><span class="trust-icon">▦</span><div><strong>Ferramentas úteis</strong>Organização sem complicação</div></div><div class="trust-item"><span class="trust-icon">↗</span><div><strong>Feito para evoluir</strong>Novos recursos por etapas</div></div></div></div>
+<section id="solucoes"><div class="wrap"><div class="section-head reveal"><div class="kicker">O que você encontra</div><h2>Recursos para cada etapa do seu negócio.</h2><p>Uma seleção de soluções digitais com foco em clareza, organização e execução. Os módulos abaixo mostram o que já está disponível e o que está no planejamento.</p></div><div class="cards">
+<article class="card reveal"><div class="card-icon">▤</div><h3>Materiais digitais</h3><p>Guias, modelos e recursos editáveis para planejar conteúdos, organizar tarefas e estruturar ideias.</p><span class="status">Em preparação</span></article>
+<article class="card reveal"><div class="card-icon">▦</div><h3>Vitrine para negócios</h3><p>Conceito de catálogo online com apresentação de produtos e fluxo de pedidos para pequenos negócios.</p><span class="status">Planejado</span></article>
+<article class="card reveal"><div class="card-icon">✧</div><h3>IA Studio</h3><p>Ideias e assistentes para apoiar a criação de textos, roteiros e materiais digitais.</p><span class="status">Planejado</span></article>
+<article class="card reveal"><div class="card-icon">◫</div><h3>Organização financeira</h3><p>Ferramentas simples para simular preços, acompanhar custos e entender números do negócio.</p><span class="status ready">Calculadora disponível</span></article>
+<article class="card reveal"><div class="card-icon">⌂</div><h3>Planejamento de projetos</h3><p>Modelos para dividir objetivos em etapas, estimar recursos e acompanhar o andamento.</p><span class="status">Planejado</span></article>
+<article class="card reveal"><div class="card-icon">◎</div><h3>Aprendizado prático</h3><p>Conteúdos introdutórios sobre marketing, ferramentas digitais e empreendedorismo.</p><span class="status">Planejado</span></article>
 </div></div></section>
-<section class="dark"><div class="wrap product"><div><div class="eyebrow">Primeiro produto digital</div><h2 style="font-size:2.1rem;margin:10px 0">KIT EMPREENDEDOR PRO</h2><p style="color:#d5ddeb">O primeiro pacote do VendeZap Digital já foi preparado: ideias para Instagram, modelos de Stories, mensagens para WhatsApp, planilha de vendas e estoque e guia de divulgação.</p><a class="btn" href="#produto">Ver detalhes do kit</a></div><div class="productbox" id="produto"><div class="gold">VENDEZAP DIGITAL • EDIÇÃO 01</div><h3>KIT EMPREENDEDOR PRO</h3><div class="gold">CONTEÚDO • ATENDIMENTO • ORGANIZAÇÃO</div></div></div></section>
-
-<section id="ferramentas">
-  <div class="wrap">
-    <div class="heading">
-      <h2>Primeira ferramenta: calculadora de preço</h2>
-      <p>Uma ferramenta simples para simular um preço de venda considerando custos, taxas e a margem desejada.</p>
-    </div>
-    <div class="calc-wrap">
-      <div class="panel">
-        <div class="calc-fields">
-          <div class="field">
-            <label for="cost">Custo do produto (R$)</label>
-            <input id="cost" type="number" min="0" step="0.01" value="20">
-            <small>Quanto você paga pelo produto ou material.</small>
-          </div>
-          <div class="field">
-            <label for="extra">Embalagem e outros custos (R$)</label>
-            <input id="extra" type="number" min="0" step="0.01" value="2">
-            <small>Inclua custos por unidade.</small>
-          </div>
-          <div class="field">
-            <label for="fees">Taxas sobre a venda (%)</label>
-            <input id="fees" type="number" min="0" max="99" step="0.1" value="5">
-            <small>Ex.: taxa de plataforma ou pagamento.</small>
-          </div>
-          <div class="field">
-            <label for="margin">Margem desejada (%)</label>
-            <input id="margin" type="number" min="0" max="99" step="0.1" value="25">
-            <small>Percentual do preço que deseja manter como lucro.</small>
-          </div>
-        </div>
-        <div class="calc-error" id="calcError" role="alert"></div>
-        <p class="calc-note">Simulação educativa. Não considera impostos, custos fixos, perdas ou particularidades do seu negócio.</p>
-      </div>
-      <div class="calc-result" aria-live="polite">
-        <div class="eyebrow">SIMULAÇÃO DE VENDA</div>
-        <div class="muted">Preço sugerido</div>
-        <div class="calc-price" id="suggestedPrice">R$ 0,00</div>
-        <div class="calc-line"><span>Custos por unidade</span><b id="totalCosts">R$ 0,00</b></div>
-        <div class="calc-line"><span>Taxas estimadas</span><b id="feeValue">R$ 0,00</b></div>
-        <div class="calc-line"><span>Lucro estimado</span><b id="profitValue">R$ 0,00</b></div>
-        <div class="calc-line"><span>Margem estimada</span><b id="marginValue">0%</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section><div class="wrap"><div class="heading"><h2>Como vamos construir sem desperdiçar dinheiro</h2><p>Primeiro validar, depois desenvolver. Recursos planejados não serão apresentados como funções já disponíveis.</p></div><div class="roadmap" id="plano">
-<div class="step"><div class="n">01</div><b>Validar o produto</b><p>Mostrar o kit a pequenos empreendedores, ouvir opiniões e ajustar o conteúdo.</p><span class="tag live">Em andamento</span></div>
-<div class="step"><div class="n">02</div><b>Publicar a vitrine</b><p>Apresentar produtos, explicar o que o cliente recebe e configurar pagamento e entrega com segurança.</p><span class="tag plan">Próxima etapa</span></div>
-<div class="step"><div class="n">03</div><b>Adicionar ferramentas</b><p>Priorizar recursos que clientes pedirem e que possamos manter com custo sustentável.</p><span class="tag plan">Futuro</span></div>
-</div></div></section>
-<section><div class="wrap"><div class="notice"><b>Transparência:</b> esta página apresenta a visão e o planejamento do ecossistema. VendeZap Store, Wolf AI Studio, Finance & Business, Build & Property e Academy ainda são conceitos em planejamento, não serviços funcionais. O KIT EMPREENDEDOR PRO possui arquivos iniciais, mas ainda precisa de revisão, validação e preparação comercial. Não há checkout nem promessa de resultados.</div></div></section>
-</main><footer class="foot"><div class="wrap"><b>VENDEZAP DIGITAL</b><p>Ferramentas práticas para pequenos negócios e criadores.</p><p>Projeto em desenvolvimento • Atualize dados comerciais, privacidade e suporte antes de abrir vendas.</p></div></footer>
-
+<section id="produto"><div class="wrap"><div class="product reveal"><div><div class="kicker">VendeZap Digital • primeiro projeto</div><h2>KIT EMPREENDEDOR <span style="color:var(--gold2)">PRO</span></h2><p>Um pacote pensado para quem está começando: modelos de conteúdo, organização e materiais de apoio para estruturar a rotina de um pequeno negócio.</p><p style="font-size:.88rem;color:#93a2b7">O cadastro inicial do produto já foi criado. A revisão dos arquivos, a área de membros e a conexão do checkout ainda precisam ser concluídas antes de abrir as vendas.</p><a class="btn" href="https://www.instagram.com/empr.endedor2027/" target="_blank" rel="noopener">Acompanhar novidades no Instagram ↗</a></div><div class="product-art"><div class="crown">♛</div><strong>KIT<br>EMPREENDEDOR<br><span>PRO</span></strong><small>PLANEJE • ORGANIZE • EVOLUA</small></div></div></div></section>
+<section id="calculadora"><div class="wrap"><div class="section-head reveal"><div class="kicker">Ferramenta gratuita</div><h2>Descubra um preço de venda de referência.</h2><p>Faça uma simulação simples considerando custo, despesas por unidade, taxas e margem desejada.</p></div><div class="tool"><div class="tool-info reveal"><div class="card-icon">⌗</div><h3>Calculadora de preço</h3><p>Preencha os campos para estimar um preço que cubra os custos informados e considere as taxas e a margem escolhida.</p><p class="disclaimer">É uma simulação educativa, não substitui a análise de impostos, custos fixos, perdas, concorrência ou particularidades do seu negócio.</p></div><div class="calculator reveal"><div class="field-grid"><div class="field"><label for="cost">Custo do produto (R$)</label><input id="cost" type="number" min="0" step=".01" value="20"></div><div class="field"><label for="extra">Outros custos (R$)</label><input id="extra" type="number" min="0" step=".01" value="2"></div><div class="field"><label for="fees">Taxas (%)</label><input id="fees" type="number" min="0" max="99" step=".1" value="5"></div><div class="field"><label for="margin">Margem desejada (%)</label><input id="margin" type="number" min="0" max="99" step=".1" value="25"></div></div><div class="result" aria-live="polite"><small>Preço de venda estimado</small><strong id="price">R$ 29,33</strong><div class="result-line"><span>Custos informados</span><b id="costs">R$ 22,00</b></div><div class="result-line"><span>Taxas estimadas</span><b id="feeValue">R$ 1,47</b></div><div class="result-line"><span>Lucro estimado</span><b id="profit">R$ 5,87</b></div><div class="result-line"><span>Margem estimada</span><b id="actualMargin">20,0%</b></div><p class="disclaimer" id="calcError" role="alert"></p></div></div></div></div></section>
+<section id="sobre"><div class="wrap"><div class="section-head reveal"><div class="kicker">Nosso jeito de construir</div><h2>Passos claros. Sem promessas vazias.</h2><p>O VendeZap cresce por etapas: primeiro entregamos algo útil, depois validamos e só então ampliamos.</p></div><div class="steps"><article class="step reveal"><div class="step-num">01</div><h3>Preparar</h3><p>Revisar os materiais, organizar a entrega e garantir que cada recurso funcione.</p></article><article class="step reveal"><div class="step-num">02</div><h3>Validar</h3><p>Publicar a apresentação, testar o fluxo de compra e ouvir quem usa.</p></article><article class="step reveal"><div class="step-num">03</div><h3>Evoluir</h3><p>Priorizar melhorias úteis e manter a plataforma simples e sustentável.</p></article></div></div></section>
+<section><div class="wrap"><div class="final-cta reveal"><div class="kicker">Comece pelo próximo passo</div><h2>Seu projeto merece organização.</h2><p>Conheça as novidades do VendeZap e acompanhe a preparação dos primeiros materiais digitais.</p><a class="btn" href="https://www.instagram.com/empr.endedor2027/" target="_blank" rel="noopener">Seguir no Instagram ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>VENDEZAP DIGITAL</b><div>Ferramentas práticas para pequenos negócios e criadores.</div></div><div>© <span id="year">2026</span> VendeZap. Projeto em evolução.</div></div></footer>
 <script>
 (function(){
-  const ids = ["cost","extra","fees","margin"];
-  const fields = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
-  const money = value => new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL"}).format(value);
-  const error = document.getElementById("calcError");
-
-  function update(){
-    const values = Object.fromEntries(ids.map(id => [id, Number(fields[id].value)]));
-    const invalid = ids.some(id => !Number.isFinite(values[id]) || values[id] < 0);
-    const rate = (values.fees + values.margin) / 100;
-
-    if(invalid || rate >= 1){
-      error.textContent = invalid
-        ? "Preencha todos os campos com valores iguais ou maiores que zero."
-        : "A soma das taxas e da margem precisa ser menor que 100%.";
-      error.style.display = "block";
-      document.getElementById("suggestedPrice").textContent = "—";
-      ["totalCosts","feeValue","profitValue"].forEach(id => document.getElementById(id).textContent = "—");
-      document.getElementById("marginValue").textContent = "—";
-      return;
-    }
-
-    error.style.display = "none";
-    const costs = values.cost + values.extra;
-    const price = costs / (1 - rate);
-    const fees = price * values.fees / 100;
-    const profit = price - costs - fees;
-    const actualMargin = price > 0 ? (profit / price) * 100 : 0;
-
-    document.getElementById("suggestedPrice").textContent = money(price);
-    document.getElementById("totalCosts").textContent = money(costs);
-    document.getElementById("feeValue").textContent = money(fees);
-    document.getElementById("profitValue").textContent = money(profit);
-    document.getElementById("marginValue").textContent = actualMargin.toFixed(1).replace(".", ",") + "%";
-  }
-  ids.forEach(id => fields[id].addEventListener("input", update));
-  update();
+ const menu=document.getElementById('menu'),links=document.getElementById('links');
+ menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
+ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+ const items=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
+ const ids=['cost','extra','fees','margin'],els=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+ const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+ function calc(){const v=Object.fromEntries(ids.map(id=>[id,Number(els[id].value)]));const err=document.getElementById('calcError');const bad=ids.some(id=>!Number.isFinite(v[id])||v[id]<0);const rate=(v.fees+v.margin)/100;
+ if(bad||rate>=1){err.textContent=bad?'Informe valores válidos e não negativos.':'A soma das taxas e da margem deve ser menor que 100%.';document.getElementById('price').textContent='—';['costs','feeValue','profit','actualMargin'].forEach(id=>document.getElementById(id).textContent='—');return}
+ err.textContent='';const costs=v.cost+v.extra,price=costs/(1-rate),fee=price*v.fees/100,profit=price-costs-fee,margin=price?profit/price*100:0;
+ document.getElementById('price').textContent=money(price);document.getElementById('costs').textContent=money(costs);document.getElementById('feeValue').textContent=money(fee);document.getElementById('profit').textContent=money(profit);document.getElementById('actualMargin').textContent=margin.toFixed(1).replace('.',',')+'%';
+ }
+ ids.forEach(id=>els[id].addEventListener('input',calc));calc();document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
-
 </body></html>
