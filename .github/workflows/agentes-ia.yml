@@ -28,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Baixar o repositório para carregar os perfis individuais
+        uses: actions/checkout@v4
+
       - name: Executar equipe especializada, auditoria e síntese
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -156,7 +159,7 @@ jobs:
               answer = ask(
                 "Você é um especialista sênior. Siga o perfil individual fornecido como instrução de função. "
                 "Seja preciso, crítico, prático e completo. Não invente fatos, pesquisas, vendas, fontes ou resultados. "
-                "Não revele segredos.\\n\\n" + profile_text,
+                "Não revele segredos.\n\n" + profile_text,
                 prompt, 1600)
               section = f"### {name}\n\n{answer}"
               report += ["", section]
