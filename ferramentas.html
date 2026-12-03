@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Ferramentas gratuitas do Império Digital Pro para organizar preços, vendas e conteúdo.">
+<title>Ferramentas grátis | Império Digital Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#121d31;--panel2:#192942;--ink:#f5f7fc;--muted:#aab6c9;--gold:#edc77d;--line:#ffffff20;--mint:#8be0bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:inherit}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}header{padding:18px 0;border-bottom:1px solid var(--line);background:#0b1221}nav{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.06em;text-decoration:none}.brand span{color:var(--gold)}.back{color:var(--gold)}main{padding:45px 0 70px}h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.08;margin:8px 0 14px}.intro{color:var(--muted);max-width:720px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}.tab,button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff0b;color:var(--ink);font:inherit;cursor:pointer}.tab[aria-selected=true],button.primary{background:var(--gold);color:#161b26;border-color:var(--gold);font-weight:800}.tool{display:none;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(18px,4vw,30px)}.tool.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#080f1c;color:var(--ink);font:inherit}.field textarea{min-height:110px;resize:vertical}.field{margin-bottom:13px}.out{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:16px;min-height:60px;overflow-wrap:anywhere}.big{font-size:2rem;font-weight:900;color:var(--gold)}.muted,.hint{color:var(--muted)}.hint{font-size:.8rem}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{min-height:44px}.notice{padding:12px;border-left:3px solid var(--mint);background:#8be0bf10;color:#c9d9d4;border-radius:7px;margin-top:20px;font-size:.9rem}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{font-size:.85rem;padding:9px 7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="index.html">IMPÉRIO <span>DIGITAL PRO</span></a><a class="back" href="index.html">← Voltar ao início</a></nav></div></header>
+<main class="wrap">
+<div class="muted">CENTRAL DE FERRAMENTAS GRATUITAS</div><h1>Pequenas ferramentas.<br><span style="color:var(--gold)">Decisões mais claras.</span></h1>
+<p class="intro">Use direto no celular, sem criar conta e sem enviar seus dados para um servidor. Os cálculos são estimativas: confira taxas, impostos, custos e regras aplicáveis ao seu negócio.</p>
+<div class="tabs" role="tablist" aria-label="Ferramentas">
+<button class="tab" role="tab" aria-selected="true" data-tab="preco">Precificação</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="ponto">Ponto de equilíbrio</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="conteudo">Calendário de conteúdo</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="descricao">Descrição de produto</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="respostas">Respostas a clientes</button>
+</div>
+<section class="tool active" id="preco" role="tabpanel"><h2>Calculadora de preço</h2><p class="muted">Calcule um preço de referência incluindo custos, taxas e margem desejada.</p>
+<div class="grid">
+<div class="field"><label for="custo">Custo do produto (R$)</label><input id="custo" type="number" min="0" step=".01" value="20"></div>
+<div class="field"><label for="extra">Embalagem e outros custos (R$)</label><input id="extra" type="number" min="0" step=".01" value="2"></div>
+<div class="field"><label for="taxa">Taxas sobre a venda (%)</label><input id="taxa" type="number" min="0" max="99" step=".1" value="5"></div>
+<div class="field"><label for="margem">Margem desejada (%)</label><input id="margem" type="number" min="0" max="99" step=".1" value="20"></div>
+</div><div class="out" aria-live="polite"><div class="muted">Preço de referência</div><div class="big" id="precoOut">R$ 29,33</div><div id="precoDetalhe">Custos: R$ 22,00 · Taxas: R$ 1,47 · Resultado estimado: R$ 5,87</div><p class="hint" id="precoErro"></p></div>
+</section>
+<section class="tool" id="ponto" role="tabpanel"><h2>Ponto de equilíbrio simplificado</h2><p class="muted">Estime quantas unidades precisam ser vendidas para cobrir os custos fixos.</p>
+<div class="grid">
+<div class="field"><label for="fixos">Custos fixos mensais (R$)</label><input id="fixos" type="number" min="0" step=".01" value="500"></div>
+<div class="field"><label for="venda">Preço por unidade (R$)</label><input id="venda" type="number" min="0" step=".01" value="50"></div>
+<div class="field"><label for="variavel">Custo variável por unidade (R$)</label><input id="variavel" type="number" min="0" step=".01" value="25"></div>
+</div><div class="out" aria-live="polite"><div class="muted">Unidades necessárias</div><div class="big" id="pontoOut">20 unidades</div><div id="pontoDetalhe">Margem de contribuição: R$ 25,00 por unidade.</div><p class="hint" id="pontoErro"></p></div></section>
+<section class="tool" id="conteudo" role="tabpanel"><h2>Gerador de calendário de conteúdo</h2><p class="muted">Monte uma semana de ideias para divulgar um produto sem repetir sempre a mesma abordagem.</p>
+<div class="grid"><div class="field"><label for="produto">Qual produto ou serviço?</label><input id="produto" placeholder="Ex.: doces artesanais"></div><div class="field"><label for="publico">Para quem?</label><input id="publico" placeholder="Ex.: pessoas da minha cidade"></div></div>
+<div class="actions"><button class="primary" id="gerarCalendario">Gerar 7 ideias</button></div><div class="out" id="calOut" aria-live="polite">Preencha os campos e gere seu calendário.</div><div class="actions"><button id="copiarCalendario">Copiar calendário</button></div></section>
+<section class="tool" id="descricao" role="tabpanel"><h2>Rascunho de descrição de produto</h2><p class="muted">Crie uma primeira versão honesta. Revise e só mantenha características que sejam verdadeiras.</p>
+<div class="grid"><div class="field"><label for="nomeProd">Nome do produto</label><input id="nomeProd" placeholder="Ex.: Kit de organização"></div><div class="field"><label for="beneficio">Principal utilidade real</label><input id="beneficio" placeholder="Ex.: organizar pedidos e prazos"></div><div class="field"><label for="publicoProd">Público</label><input id="publicoProd" placeholder="Ex.: quem vende pela internet"></div><div class="field"><label for="formato">Formato e o que inclui</label><input id="formato" placeholder="Ex.: PDF e planilha editável"></div></div>
+<div class="actions"><button class="primary" id="gerarDescricao">Criar rascunho</button></div><div class="out" id="descOut" aria-live="polite">Seu texto aparecerá aqui.</div><div class="actions"><button id="copiarDescricao">Copiar descrição</button></div></section>
+<section class="tool" id="respostas" role="tabpanel"><h2>Respostas rápidas para clientes</h2><p class="muted">Escolha uma situação e gere uma mensagem educada para adaptar.</p>
+<div class="field"><label for="situacao">Situação</label><select id="situacao"><option value="duvida">Cliente fez uma pergunta</option><option value="prazo">Perguntou sobre prazo de entrega</option><option value="preco">Perguntou o preço</option><option value="pos">Pós-venda e satisfação</option><option value="atraso">Avisar sobre um atraso</option></select></div>
+<div class="field"><label for="detalhe">Detalhe verdadeiro para incluir (opcional)</label><input id="detalhe" placeholder="Ex.: envio em até 2 dias úteis"></div>
+<div class="actions"><button class="primary" id="gerarResposta">Gerar mensagem</button></div><div class="out" id="respOut" aria-live="polite">Selecione uma situação para começar.</div><div class="actions"><button id="copiarResposta">Copiar mensagem</button></div></section>
+<div class="notice">Privacidade: esta página processa os campos no próprio navegador. Não insira dados pessoais de clientes, senhas, dados bancários ou informações confidenciais.</div>
+</main>
+<footer><div class="wrap">Império Digital Pro · Ferramentas educativas e gratuitas · <a href="index.html">Página inicial</a></div></footer>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));document.querySelectorAll('.tool').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));}));
+function calcPreco(){let c=Number($('custo').value),e=Number($('extra').value),t=Number($('taxa').value),m=Number($('margem').value);let err=$('precoErro');if([c,e,t,m].some(x=>!Number.isFinite(x)||x<0)||t+m>=100){$('precoOut').textContent='—';$('precoDetalhe').textContent='';err.textContent='Revise os valores. Taxas + margem devem ser menores que 100%.';return}let base=c+e,p=base/(1-(t+m)/100),tax=p*t/100,profit=p-base-tax;$('precoOut').textContent=money(p);$('precoDetalhe').textContent='Custos: '+money(base)+' · Taxas: '+money(tax)+' · Resultado estimado: '+money(profit);err.textContent='';}
+['custo','extra','taxa','margem'].forEach(id=>$(id).addEventListener('input',calcPreco));calcPreco();
+function calcPonto(){let f=Number($('fixos').value),p=Number($('venda').value),v=Number($('variavel').value),m=p-v;if([f,p,v].some(x=>!Number.isFinite(x)||x<0)||m<=0){$('pontoOut').textContent='—';$('pontoDetalhe').textContent='';$('pontoErro').textContent='O preço deve ser maior que o custo variável, e os valores não podem ser negativos.';return}let q=Math.ceil(f/m);$('pontoOut').textContent=q+' unidades';$('pontoDetalhe').textContent='Margem de contribuição: '+money(m)+' por unidade. Receita aproximada nesse volume: '+money(q*p)+'.';$('pontoErro').textContent='Estimativa simplificada; não inclui variações de demanda, impostos ou despesas não informadas.';}
+['fixos','venda','variavel'].forEach(id=>$(id).addEventListener('input',calcPonto));calcPonto();
+const setOut=(id,s)=>$(id).textContent=s;
+$('gerarCalendario').addEventListener('click',()=>{let p=$('produto').value.trim(),a=$('publico').value.trim();if(!p||!a){setOut('calOut','Preencha produto e público para gerar ideias.');return}let ideas=[['Segunda · Educar','Explique um erro comum relacionado a '+p+' e como evitá-lo.'],['Terça · Bastidores','Mostre como '+p+' é preparado, organizado ou entregue.'],['Quarta · Dúvida','Responda uma pergunta frequente de '+a+'.'],['Quinta · Demonstração','Faça uma demonstração real de como '+p+' funciona.'],['Sexta · História','Conte por que você começou a oferecer '+p+'.'],['Sábado · Prova real','Compartilhe uma avaliação verdadeira, com autorização, ou um exemplo demonstrativo identificado.'],['Domingo · Conversa','Pergunte a '+a+' qual é a maior dificuldade que enfrenta com esse assunto.']];setOut('calOut',ideas.map((x,i)=>(i+1)+'. '+x[0]+'\n'+x[1]).join('\n\n'));});
+$('gerarDescricao').addEventListener('click',()=>{let n=$('nomeProd').value.trim(),b=$('beneficio').value.trim(),p=$('publicoProd').value.trim(),f=$('formato').value.trim();if(!n||!b||!p||!f){setOut('descOut','Preencha os quatro campos para criar o rascunho.');return}setOut('descOut',n+'\n\nCriado para '+p+', '+n+' ajuda a '+b+'.\n\nO que você recebe: '+f+'.\n\nAntes de adquirir, confira os detalhes, compatibilidade e condições informadas pelo vendedor.\n\nConheça o material e veja se ele faz sentido para sua necessidade.');});
+const templates={duvida:'Olá! Obrigado por entrar em contato. Posso esclarecer sua dúvida. '+ 'Me conte qual informação você gostaria de confirmar.',prazo:'Olá! Sobre o prazo: '+ 'vou confirmar a previsão correta e retorno com uma informação atualizada. '+ 'Prefiro confirmar antes de prometer uma data.',preco:'Olá! O valor atual é [informe o preço correto]. '+ 'Se quiser, posso explicar o que está incluído e as condições antes de você decidir.',pos:'Olá! Passando para saber se deu tudo certo com seu pedido. '+ 'Se algo não ficou claro, me avise para que eu possa ajudar.',atraso:'Olá! Preciso avisar que houve uma alteração no prazo. '+ 'Peço desculpas pelo transtorno. '+ 'Vou informar a nova previsão assim que estiver confirmada.'};
+$('gerarResposta').addEventListener('click',()=>{let s=templates[$('situacao').value],d=$('detalhe').value.trim();setOut('respOut',s+(d?'\n\nInformação adicional: '+d:''));});
+async function copy(id){let text=$(id).textContent;if(!text.trim()){return}try{await navigator.clipboard.writeText(text);alert('Texto copiado.')}catch(e){alert('Não foi possível copiar automaticamente. Selecione e copie o texto manualmente.')}} 
+$('copiarCalendario').addEventListener('click',()=>copy('calOut'));$('copiarDescricao').addEventListener('click',()=>copy('descOut'));$('copiarResposta').addEventListener('click',()=>copy('respOut'));
+})();
+</script>
+</body></html>
