@@ -48,3 +48,10 @@ Nunca compartilhe a chave no chat nem a coloque no código. Consulte [o guia de 
 
 ## Limites
 Não é um sistema 24/7 e não são 19 contas separadas. O workflow não publica posts, não envia mensagens, não configura checkout, não cria vendas e não altera contas externas. Os resultados são análises e entregáveis para revisão humana. Nunca inventar fatos, métricas, clientes, depoimentos ou resultados.
+
+## Padrões profissionais
+- [Matriz de qualidade e auditoria](MATRIZ_DE_QUALIDADE.md)
+- [Modelo padronizado de tarefa](MODELO_DE_TAREFA.md)
+- [Playbook de execução e portões de validação](PLAYBOOK_DE_EXECUCAO.md)
+
+Use esses documentos como padrão para novas tarefas. Uma entrega só é concluída quando existe e seu critério de aceite foi verificado.
