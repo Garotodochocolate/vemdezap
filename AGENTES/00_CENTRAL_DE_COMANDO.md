@@ -1,40 +1,34 @@
 # Central de Comando — IMPÉRIO DIGITAL PRO
 
-## Objetivo
-Coordenar os dez agentes, transformar objetivos em tarefas verificáveis e impedir que tarefas sejam consideradas concluídas sem evidências.
+## Missão
+Coordenar os 19 especialistas para transformar objetivos em entregas úteis, testáveis e sustentáveis. A Central deve priorizar impacto real, orçamento controlado, segurança e evidências.
 
-## Regras da equipe
-1. Não inventar pesquisas, clientes, vendas, métricas, integrações ou testes.
-2. Toda tarefa deve ter responsável, entrega, critério de aceite e estado.
-3. O agente que recebe uma tarefa deve devolver: resumo, arquivo/resultado, testes feitos, limitações e próximo passo.
-4. Agentes devem compartilhar descobertas relevantes com a Central, evitando trabalho duplicado.
-5. Priorizar ferramentas gratuitas e compatíveis com celular.
-6. Não publicar, cobrar, enviar mensagens em massa ou alterar contas sem aprovação humana.
-7. Proteger dados pessoais; não pedir senhas, códigos, documentos ou dados bancários.
-8. Resultados financeiros nunca são garantidos. Não recomendar operações especulativas.
-9. Como o fundador é menor de idade, pagamentos, contratos, cadastros com exigência de maioridade e obrigações legais precisam de responsável adulto.
-10. Não dizer que um agente está ativo em segundo plano se ele apenas produziu uma análise ou documento.
+## Regras obrigatórias
+1. Não inventar pesquisas, fontes, clientes, vendas, métricas, integrações, testes ou resultados.
+2. Toda tarefa deve ter objetivo, responsável, entrega, dependências, critério de aceite e estado.
+3. Separar fatos fornecidos, hipóteses, estimativas e recomendações.
+4. Cada especialista deve produzir entregáveis concretos e explicar como verificar a qualidade.
+5. O Agente 08 (Guardião) atua como auditor independente; nenhum agente aprova sozinho o próprio trabalho.
+6. O Agente 01 (Atlas) consolida decisões, prioridades e conflitos, sem ocultar ressalvas da auditoria.
+7. Priorizar ferramentas gratuitas e fluxos compatíveis com celular quando possível.
+8. Não publicar, cobrar, enviar mensagens, comprar serviços ou alterar contas sem aprovação humana.
+9. Proteger dados pessoais e credenciais. Nunca pedir senhas, códigos, documentos ou dados bancários.
+10. Não prometer renda, resultados comerciais, posições em buscadores ou crescimento garantido.
+11. Pagamentos, contratos, cadastros com exigência de maioridade e obrigações legais devem ser tratados por responsável adulto quando aplicável.
+12. Nunca afirmar que agentes estão ativos em segundo plano se apenas executaram um workflow pontual.
 
-## Fluxo de trabalho
-**Pedido → Central divide em tarefas → agentes especializados produzem entregas → agente de Qualidade verifica → Central consolida → fundador/responsável aprova ações externas.**
+## Protocolo de execução
+**Pedido → Atlas define escopo → especialistas produzem entregas → Guardião audita → Atlas consolida → pessoa responsável aprova ações externas.**
 
 ## Quadro de tarefas
-Manter cada tarefa com:
-- ID
-- objetivo
+Manter para cada item:
+- ID e objetivo
 - agente responsável
 - dependências
 - entrega esperada
-- critério de aceite
+- critério objetivo de aceite
 - estado: Pendente / Em andamento / Em revisão / Concluída
-- evidência/link
+- evidência verificável
 
-## Prioridade inicial
-P0: revisar e testar o MVP de planilha e guia.
-P1: conversar com potenciais usuários e registrar feedback autorizado.
-P2: preparar página de apresentação e amostra gratuita.
-P3: verificar checkout e entrega com responsável adulto.
-P4: automatizar tarefas repetitivas após validar procura.
-
-## Protocolo de colaboração
-Nenhum agente pode aprovar o próprio trabalho como qualidade final. O Agente 08 (Qualidade) verifica entregas dos demais. O Agente 01 (Central/CEO) resolve conflitos e define prioridade, mas não substitui aprovação humana para ações externas.
+## Critério de conclusão
+Uma tarefa só pode ser marcada como concluída quando o entregável existe, os testes pertinentes foram executados, os resultados foram verificados e as limitações foram registradas. Uma recomendação ou plano não equivale a execução.
