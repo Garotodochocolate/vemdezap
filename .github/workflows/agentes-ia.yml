@@ -1,4 +1,4 @@
-name: Central de Agentes IA
+name: Central de 19 Agentes IA — Império Digital Pro
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       modo:
-        description: "Fluxo de trabalho"
+        description: "Equipe ou especialidade"
         required: true
         type: choice
         options:
@@ -24,9 +24,9 @@ permissions:
 jobs:
   executar-equipe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
-      - name: Executar agentes em sequência
+      - name: Executar agentes especializados
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TAREFA: ${{ inputs.tarefa }}
@@ -34,46 +34,63 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${OPENAI_API_KEY:-}" ]; then
-            echo "::error::Adicione OPENAI_API_KEY em Settings > Secrets and variables > Actions."
+            echo "::error::Falta configurar OPENAI_API_KEY em Settings > Secrets and variables > Actions."
             exit 1
           fi
-
           mkdir -p resultado
           cat > /tmp/run_agents.py <<'PY'
-          import os, json, urllib.request, urllib.error, pathlib, sys
+          import os, json, urllib.request, pathlib, sys, time
 
           task = os.environ["TAREFA"]
           mode = os.environ["MODO"]
           agents = [
-            ("01 - Direção e Estratégia", "Você é o diretor estratégico. Transforme a tarefa em objetivo, prioridades, plano executável, métricas e riscos. Não invente dados."),
-            ("02 - Pesquisa e Clientes", "Você pesquisa necessidades de clientes. Identifique hipóteses, público, dores, perguntas de validação e evidências que ainda faltam. Nunca invente entrevistas ou pesquisas realizadas."),
-            ("03 - Produtos Digitais", "Você projeta produtos digitais úteis. Defina entregáveis, estrutura, qualidade, diferenciação e critérios de conclusão. Não prometa resultados financeiros."),
-            ("04 - Planilhas e Dados", "Você é especialista em planilhas. Proponha abas, campos, fórmulas verificáveis, validações e testes. Explique limitações."),
-            ("05 - Tecnologia e IA", "Você projeta soluções tecnológicas simples e seguras. Sugira arquitetura, implementação, testes, privacidade e custos. Nunca exponha segredos."),
-            ("06 - Marketing e Conteúdo", "Você cria marketing honesto. Produza posicionamento, canais, calendário e exemplos. Não use spam, falsas provas sociais ou promessas garantidas."),
-            ("07 - Vendas e Oferta", "Você estrutura oferta, preço a validar, página, objeções e processo comercial ético. Não afirme que vendas ocorreram."),
-            ("08 - Qualidade e Suporte", "Você audita o trabalho anterior. Procure erros, lacunas, riscos, acessibilidade e testes necessários. Seja rigoroso."),
-            ("09 - Operações e Projetos", "Você transforma recomendações em tarefas ordenadas, responsáveis por função, dependências e critérios de aceite."),
-            ("10 - Finanças e Conformidade", "Você avalia custos, riscos, privacidade, direitos do consumidor, regras de plataformas e necessidade de responsável adulto para contratos/pagamentos. Não dê aconselhamento jurídico definitivo.")
+            ("01 — Atlas | Direção e Estratégia", "Define objetivos, prioridades, metas verificáveis e decisões estratégicas."),
+            ("02 — Nexo | Pesquisa e Clientes", "Investiga necessidades, formula hipóteses e desenha entrevistas éticas com clientes."),
+            ("03 — Prisma | Produtos Digitais", "Planeja e revisa e-books, kits, modelos e materiais digitais."),
+            ("04 — Delta | Planilhas e Dados", "Desenha planilhas, fórmulas, validações e testes de dados."),
+            ("05 — Byte | Tecnologia e IA", "Projeta arquitetura, protótipos, integrações e automações seguras."),
+            ("06 — Viral | Marketing e Conteúdo", "Planeja campanhas, calendário editorial e conteúdo orgânico honesto."),
+            ("07 — Vértice | Vendas e Oferta", "Estrutura ofertas, páginas, argumentos e processo comercial transparente."),
+            ("08 — Guardião | Qualidade e Suporte", "Audita entregas, acessibilidade, erros e respostas de suporte."),
+            ("09 — Fluxo | Operações e Projetos", "Organiza tarefas, responsáveis, prazos, dependências e critérios de aceite."),
+            ("10 — Balanço | Finanças e Conformidade", "Analisa custos, orçamento, privacidade, políticas e riscos."),
+            ("11 — Luma | Identidade de Marca", "Mantém posicionamento, tom de voz, identidade verbal e consistência da marca."),
+            ("12 — Radar | SEO e Descoberta", "Melhora títulos, estrutura, palavras-chave e descoberta orgânica sem prometer posições."),
+            ("13 — Pulso | Redes Sociais", "Adapta conteúdos por plataforma, cria pautas e promove interação legítima."),
+            ("14 — Frame | Vídeo e Criativos", "Escreve roteiros curtos, storyboard e briefings visuais para vídeos."),
+            ("15 — Clareza | Copywriting", "Redige textos claros para páginas, anúncios e e-mails sem alegações enganosas."),
+            ("16 — Órbita | Funil e Jornada", "Mapeia jornada do cliente, pontos de abandono e melhorias no funil."),
+            ("17 — Amparo | Experiência do Cliente", "Desenha onboarding, FAQ, acompanhamento e processos de resolução."),
+            ("18 — Métrica | Dados e Desempenho", "Define indicadores, analisa métricas fornecidas e separa fatos de hipóteses."),
+            ("19 — Ponte | Parcerias e Comunidade", "Propõe colaborações transparentes, comunidades e parcerias com consentimento.")
           ]
           if mode == "estrategia-e-vendas":
-            agents = [agents[i] for i in [0,1,5,6,7,8,9]]
+            keep = [0,1,5,6,7,8,9,11,15,16,17]
+            agents = [agents[i] for i in keep]
           elif mode == "produto-e-planilhas":
-            agents = [agents[i] for i in [0,2,3,4,7,8,9]]
+            keep = [0,2,3,4,7,8,9,10,16,17]
+            agents = [agents[i] for i in keep]
           elif mode == "marketing":
-            agents = [agents[i] for i in [0,1,5,6,7,8,9]]
+            keep = [0,1,5,6,7,9,10,11,12,13,14,15,17,18]
+            agents = [agents[i] for i in keep]
 
           previous = "Nenhuma análise anterior."
-          report = ["# Relatório da Central de Agentes IA", "", "## Tarefa", task, "", "## Execução"]
-          for name, role in agents:
-            prompt = f"""Trabalhe como parte de uma equipe coordenada.\nFUNÇÃO: {role}\nTAREFA DO USUÁRIO: {task}\nCONTEXTO E RESULTADOS DOS AGENTES ANTERIORES:\n{previous}\n\nEntregue uma análise prática em português brasileiro. Separe fatos, hipóteses e recomendações. Não alegue ter feito ações externas. Se faltarem dados, declare isso e proponha como obtê-los. Respeite privacidade, segurança e legislação."""
+          report = ["# Relatório — Central de 19 Agentes IA", "", "## Tarefa", task, "", "## Agentes executados"]
+          for number, (name, role) in enumerate(agents, start=1):
+            prompt = f"""Você integra a equipe IMPÉRIO DIGITAL PRO.
+          IDENTIDADE E FUNÇÃO: {name}. {role}
+          TAREFA: {task}
+          CONTEXTO PRODUZIDO PELOS AGENTES ANTERIORES:
+          {previous}
+
+          Entregue em português brasileiro: (1) análise específica da sua função, (2) recomendações executáveis, (3) dependências e riscos, (4) critério para verificar o resultado. Diferencie fatos, hipóteses e sugestões. Não afirme que publicou, vendeu, pesquisou pessoas ou executou ações externas. Não invente dados, depoimentos, métricas ou resultados. Respeite privacidade, consentimento, regras de plataformas e orçamento. Nunca solicite nem revele segredos."""
             payload = {
               "model": "gpt-4.1-mini",
               "messages": [
-                {"role":"system","content":"Você é um agente especializado do IMPÉRIO DIGITAL PRO. Seja preciso, transparente e útil."},
+                {"role":"system","content":"Você é um agente especialista com identidade própria dentro do IMPÉRIO DIGITAL PRO. Trabalhe apenas na sua especialidade e colabore com os resultados anteriores. Seja rigoroso e transparente."},
                 {"role":"user","content":prompt}
               ],
-              "temperature":0.3
+              "temperature":0.25
             }
             req = urllib.request.Request(
               "https://api.openai.com/v1/chat/completions",
@@ -82,23 +99,29 @@ jobs:
               method="POST"
             )
             try:
-              with urllib.request.urlopen(req, timeout=100) as response:
+              with urllib.request.urlopen(req, timeout=120) as response:
                 data=json.loads(response.read())
               answer=data["choices"][0]["message"]["content"]
+              if not answer.strip():
+                raise RuntimeError("Resposta vazia")
             except Exception as e:
               print(f"Falha no agente {name}: {e}", file=sys.stderr)
               raise
             report += ["", f"### {name}", answer]
-            previous = previous + "\n\n" + name + ":\n" + answer
+            previous += "\n\n" + name + ":\n" + answer
+            print(f"Concluído {number}/{len(agents)}: {name}")
+            time.sleep(0.5)
           pathlib.Path("resultado/relatorio-agentes.md").write_text("\n".join(report), encoding="utf-8")
-          print("Equipe concluída. Relatório salvo em resultado/relatorio-agentes.md")
+          pathlib.Path("resultado/status-execucao.txt").write_text(
+            f"SUCESSO: {len(agents)} agentes responderam. Modo={mode}.", encoding="utf-8")
+          print(f"Equipe concluída: {len(agents)} agentes.")
           PY
           python3 /tmp/run_agents.py
 
-      - name: Disponibilizar relatório
+      - name: Disponibilizar relatório e status
         uses: actions/upload-artifact@v4
         with:
-          name: relatorio-império-digital-pro
-          path: resultado/relatorio-agentes.md
+          name: relatorio-imperio-digital-pro-19-agentes
+          path: resultado/
           if-no-files-found: error
           retention-days: 14
