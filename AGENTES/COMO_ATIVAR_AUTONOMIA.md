@@ -1,31 +1,38 @@
-# Ativar a autonomia dos 10 agentes
+# Ativação e operação da Central Avançada de 19 Agentes
 
-## O que foi implementado
-O workflow `.github/workflows/agentes-ia.yml` executa uma equipe de agentes de IA em sequência, passando o resultado de cada função para a seguinte e produzindo um relatório Markdown para baixar. Ele usa a API da OpenAI e o modelo `gpt-4.1-mini`.
+## O que a equipe faz
+O workflow `.github/workflows/agentes-ia.yml` executa os perfis especialistas em sequência, compartilha contexto recente entre eles, salva arquivos individuais, chama uma auditoria independente de qualidade e gera uma síntese executiva final.
 
-## Requisito indispensável
-É necessário ter uma chave de API válida e faturamento/API habilitados em uma conta OpenAI. A API pode gerar custos por uso e não é incluída automaticamente em uma assinatura ChatGPT. Como o responsável pela conta e pelos pagamentos precisa cumprir os requisitos de idade e os termos aplicáveis, peça a um responsável adulto para criar/configurar essa parte e supervisionar os gastos. Não compartilhe a chave no chat, em arquivos públicos ou no código.
+Não são 19 contas independentes nem agentes trabalhando continuamente em segundo plano. São chamadas de modelo coordenadas por um workflow do GitHub Actions.
 
-## Configuração pelo celular
-1. Abra o repositório: https://github.com/Garotodochocolate/vemdezap
-2. Entre em **Settings** (Configurações).
-3. Abra **Secrets and variables** > **Actions**.
-4. Toque em **New repository secret**.
-5. Nome: `OPENAI_API_KEY`. Valor: a chave criada pelo responsável adulto no painel oficial da OpenAI. Salve.
-6. Abra a aba **Actions** do repositório.
-7. Selecione **Central de Agentes IA** > **Run workflow**.
-8. Escreva a tarefa e escolha o modo. Execute.
-9. Ao terminar, abra a execução concluída e baixe o artefato `relatorio-império-digital-pro`.
+## Modelos
+Na execução manual, escolha:
+- `gpt-4.1`: opção de maior capacidade entre as duas disponíveis neste workflow; tende a oferecer análises mais elaboradas, mas pode custar mais.
+- `gpt-4.1-mini`: opção econômica para tarefas simples, rascunhos e testes.
 
-## Modos
-- `equipe-completa`: passa pelos 10 agentes.
-- `estrategia-e-vendas`: estratégia, pesquisa, marketing, vendas, qualidade e conformidade.
-- `produto-e-planilhas`: produto, planilhas, tecnologia, qualidade e conformidade.
-- `marketing`: pesquisa, marketing, vendas, qualidade e conformidade.
+A escolha não equivale a uma assinatura ChatGPT Plus ou Claude. A API é cobrada separadamente conforme modelo e uso. Verifique os preços atuais no painel oficial antes de executar. O workflow faz até 21 chamadas no modo completo (19 especialistas, auditoria e síntese), portanto defina limite de gastos e supervisão de um responsável adulto.
 
-## Limites honestos
-- A execução é iniciada manualmente pela aba Actions; não fica trabalhando 24 horas em segundo plano.
-- Os agentes são chamadas sequenciais ao modelo, não dez pessoas nem dez contas independentes.
-- O relatório é uma proposta de trabalho; uma pessoa deve revisar antes de publicar, gastar dinheiro, contactar clientes ou alterar sistemas.
-- Não há integração automática com Kiwify, Shopify, WhatsApp ou Instagram neste workflow.
-- Nunca coloque tokens, senhas, dados de clientes ou informações bancárias nos prompts.
+## Configuração segura
+1. Um responsável adulto deve verificar os requisitos de idade e os termos do provedor, criar/configurar a conta de API e estabelecer limites de gastos.
+2. No repositório, abrir Settings > Secrets and variables > Actions.
+3. Criar um secret chamado exatamente `OPENAI_API_KEY`.
+4. Inserir a chave diretamente no campo do GitHub. Nunca enviar a chave por chat, e-mail, captura de tela, commit ou arquivo público.
+5. Abrir Actions > Central de 19 Agentes IA — Império Digital Pro > Run workflow.
+6. Escrever uma tarefa específica, escolher o modo e o modelo, e executar.
+7. Quando terminar, baixar o artefato `relatorio-imperio-digital-pro-19-agentes`.
+
+## Arquivos produzidos
+- `relatorio-agentes.md`: relatório consolidado.
+- `agente-01.md` até os agentes selecionados: entregas individuais.
+- `auditoria.md`: revisão independente com bloqueadores e checklist.
+- `status-execucao.txt`: resumo técnico da execução.
+
+## Padrão de qualidade
+Cada especialista deve apresentar diagnóstico, plano executável, entregáveis, dependências, riscos e critérios de aceite. Deve separar fatos fornecidos, hipóteses e recomendações. A auditoria procura contradições, lacunas, custos, riscos de privacidade e promessas sem evidência. A síntese executiva transforma os resultados em prioridades.
+
+## Limites reais
+- O workflow é iniciado manualmente; não trabalha 24/7.
+- Ele produz análises, código/textos e planos, mas não publica em redes sociais, não envia mensagens, não cria vendas, não configura checkout e não altera contas externas.
+- A equipe não pode inventar pesquisa de mercado, depoimentos, vendas, métricas ou testes.
+- Toda saída deve ser revisada por uma pessoa antes de publicar, cobrar, contatar clientes ou tomar decisões importantes.
+- Não inclua dados pessoais de clientes, senhas, tokens, códigos de autenticação ou informações bancárias nas tarefas.
