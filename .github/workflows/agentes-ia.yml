@@ -4,19 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       tarefa:
-        description: "Descreva o trabalho que a equipe deve executar"
+        description: "Objetivo concreto que a equipe deve executar"
         required: true
         type: string
       modo:
         description: "Equipe ou especialidade"
         required: true
         type: choice
-        options:
-          - equipe-completa
-          - estrategia-e-vendas
-          - produto-e-planilhas
-          - marketing
+        options: [equipe-completa, estrategia-e-vendas, produto-e-planilhas, marketing]
         default: equipe-completa
+      modelo:
+        description: "Qualidade ou economia (a API pode cobrar por uso)"
+        required: true
+        type: choice
+        options: [gpt-4.1, gpt-4.1-mini]
+        default: gpt-4.1
 
 permissions:
   contents: read
@@ -24,13 +26,14 @@ permissions:
 jobs:
   executar-equipe:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Executar agentes especializados
+      - name: Executar equipe especializada, auditoria e síntese
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TAREFA: ${{ inputs.tarefa }}
           MODO: ${{ inputs.modo }}
+          MODELO: ${{ inputs.modelo }}
         run: |
           set -euo pipefail
           if [ -z "${OPENAI_API_KEY:-}" ]; then
@@ -39,86 +42,151 @@ jobs:
           fi
           mkdir -p resultado
           cat > /tmp/run_agents.py <<'PY'
-          import os, json, urllib.request, pathlib, sys, time
+          import os, json, urllib.request, urllib.error, pathlib, sys, time
 
-          task = os.environ["TAREFA"]
-          mode = os.environ["MODO"]
-          agents = [
-            ("01 — Atlas | Direção e Estratégia", "Define objetivos, prioridades, metas verificáveis e decisões estratégicas."),
-            ("02 — Nexo | Pesquisa e Clientes", "Investiga necessidades, formula hipóteses e desenha entrevistas éticas com clientes."),
-            ("03 — Prisma | Produtos Digitais", "Planeja e revisa e-books, kits, modelos e materiais digitais."),
-            ("04 — Delta | Planilhas e Dados", "Desenha planilhas, fórmulas, validações e testes de dados."),
-            ("05 — Byte | Tecnologia e IA", "Projeta arquitetura, protótipos, integrações e automações seguras."),
-            ("06 — Viral | Marketing e Conteúdo", "Planeja campanhas, calendário editorial e conteúdo orgânico honesto."),
-            ("07 — Vértice | Vendas e Oferta", "Estrutura ofertas, páginas, argumentos e processo comercial transparente."),
-            ("08 — Guardião | Qualidade e Suporte", "Audita entregas, acessibilidade, erros e respostas de suporte."),
-            ("09 — Fluxo | Operações e Projetos", "Organiza tarefas, responsáveis, prazos, dependências e critérios de aceite."),
-            ("10 — Balanço | Finanças e Conformidade", "Analisa custos, orçamento, privacidade, políticas e riscos."),
-            ("11 — Luma | Identidade de Marca", "Mantém posicionamento, tom de voz, identidade verbal e consistência da marca."),
-            ("12 — Radar | SEO e Descoberta", "Melhora títulos, estrutura, palavras-chave e descoberta orgânica sem prometer posições."),
-            ("13 — Pulso | Redes Sociais", "Adapta conteúdos por plataforma, cria pautas e promove interação legítima."),
-            ("14 — Frame | Vídeo e Criativos", "Escreve roteiros curtos, storyboard e briefings visuais para vídeos."),
-            ("15 — Clareza | Copywriting", "Redige textos claros para páginas, anúncios e e-mails sem alegações enganosas."),
-            ("16 — Órbita | Funil e Jornada", "Mapeia jornada do cliente, pontos de abandono e melhorias no funil."),
-            ("17 — Amparo | Experiência do Cliente", "Desenha onboarding, FAQ, acompanhamento e processos de resolução."),
-            ("18 — Métrica | Dados e Desempenho", "Define indicadores, analisa métricas fornecidas e separa fatos de hipóteses."),
-            ("19 — Ponte | Parcerias e Comunidade", "Propõe colaborações transparentes, comunidades e parcerias com consentimento.")
+          TASK = os.environ["TAREFA"].strip()
+          MODE = os.environ["MODO"]
+          MODEL = os.environ["MODELO"]
+          if len(TASK) < 12:
+              raise SystemExit("Descreva uma tarefa específica com pelo menos 12 caracteres.")
+
+          AGENTS = [
+            ("01 — Atlas | Direção e Estratégia", "Transforma objetivos em estratégia, prioridades, hipóteses, metas e decisões."),
+            ("02 — Nexo | Pesquisa e Clientes", "Pesquisa mercado com fontes fornecidas, formula hipóteses e desenha validação ética."),
+            ("03 — Prisma | Produtos Digitais", "Cria produtos digitais úteis, completos, organizados e prontos para teste."),
+            ("04 — Delta | Planilhas e Dados", "Projeta planilhas, fórmulas, validações, casos de teste e documentação."),
+            ("05 — Byte | Tecnologia e IA", "Projeta arquitetura, código, integrações, segurança, testes e automações."),
+            ("06 — Viral | Marketing e Conteúdo", "Planeja aquisição orgânica, campanhas, calendário e conteúdo mensurável."),
+            ("07 — Vértice | Vendas e Oferta", "Estrutura proposta de valor, oferta, objeções, checkout e processo comercial."),
+            ("08 — Guardião | Qualidade e Suporte", "Audita precisão, completude, usabilidade, acessibilidade, riscos e suporte."),
+            ("09 — Fluxo | Operações e Projetos", "Define plano de execução, dependências, responsáveis, prazos e critérios de aceite."),
+            ("10 — Balanço | Finanças e Conformidade", "Avalia custos, margem, orçamento, privacidade, regras e riscos legais."),
+            ("11 — Luma | Identidade de Marca", "Define posicionamento, diferenciação, identidade verbal e consistência."),
+            ("12 — Radar | SEO e Descoberta", "Planeja SEO técnico/editorial, intenção de busca e descoberta orgânica."),
+            ("13 — Pulso | Redes Sociais", "Adapta conteúdo por plataforma e cria rotinas de interação legítima."),
+            ("14 — Frame | Vídeo e Criativos", "Produz roteiros, storyboard, direção criativa e briefings de produção."),
+            ("15 — Clareza | Copywriting", "Escreve textos persuasivos, claros, específicos e sem alegações enganosas."),
+            ("16 — Órbita | Funil e Jornada", "Mapeia jornada, conversão, fricções, retenção e experiência de compra."),
+            ("17 — Amparo | Experiência do Cliente", "Desenha onboarding, FAQ, atendimento, recuperação e melhoria contínua."),
+            ("18 — Métrica | Dados e Desempenho", "Define KPIs, instrumentação, análise e interpretação sem inventar números."),
+            ("19 — Ponte | Parcerias e Comunidade", "Desenvolve parcerias, comunidade, indicação e colaboração com consentimento.")
           ]
-          if mode == "estrategia-e-vendas":
-            keep = [0,1,5,6,7,8,9,11,15,16,17]
-            agents = [agents[i] for i in keep]
-          elif mode == "produto-e-planilhas":
-            keep = [0,2,3,4,7,8,9,10,16,17]
-            agents = [agents[i] for i in keep]
-          elif mode == "marketing":
-            keep = [0,1,5,6,7,9,10,11,12,13,14,15,17,18]
-            agents = [agents[i] for i in keep]
+          FILTERS = {
+            "estrategia-e-vendas": [0,1,5,6,7,8,9,11,15,16,17],
+            "produto-e-planilhas": [0,2,3,4,7,8,9,10,16,17],
+            "marketing": [0,1,5,6,7,9,10,11,12,13,14,15,17,18]
+          }
+          if MODE in FILTERS:
+              AGENTS = [AGENTS[i] for i in FILTERS[MODE]]
 
-          previous = "Nenhuma análise anterior."
-          report = ["# Relatório — Central de 19 Agentes IA", "", "## Tarefa", task, "", "## Agentes executados"]
-          for number, (name, role) in enumerate(agents, start=1):
-            prompt = f"""Você integra a equipe IMPÉRIO DIGITAL PRO.
-          IDENTIDADE E FUNÇÃO: {name}. {role}
-          TAREFA: {task}
-          CONTEXTO PRODUZIDO PELOS AGENTES ANTERIORES:
-          {previous}
+          def ask(system, user, max_tokens=1500):
+              body = json.dumps({
+                  "model": MODEL,
+                  "messages": [{"role":"system","content":system},{"role":"user","content":user}],
+                  "temperature": 0.2,
+                  "max_tokens": max_tokens
+              }).encode()
+              req = urllib.request.Request(
+                  "https://api.openai.com/v1/chat/completions", data=body,
+                  headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],
+                           "Content-Type":"application/json"}, method="POST")
+              last = None
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=180) as res:
+                          data = json.loads(res.read())
+                      answer = data["choices"][0]["message"]["content"]
+                      if not answer or not answer.strip():
+                          raise RuntimeError("Resposta vazia")
+                      return answer.strip()
+                  except urllib.error.HTTPError as e:
+                      detail = e.read().decode("utf-8", "replace")[:1200]
+                      last = RuntimeError(f"HTTP {e.code}: {detail}")
+                      if e.code not in (429, 500, 502, 503, 504):
+                          raise last
+                  except Exception as e:
+                      last = e
+                  if attempt < 2:
+                      time.sleep(2 ** (attempt + 1))
+              raise last
 
-          Entregue em português brasileiro: (1) análise específica da sua função, (2) recomendações executáveis, (3) dependências e riscos, (4) critério para verificar o resultado. Diferencie fatos, hipóteses e sugestões. Não afirme que publicou, vendeu, pesquisou pessoas ou executou ações externas. Não invente dados, depoimentos, métricas ou resultados. Respeite privacidade, consentimento, regras de plataformas e orçamento. Nunca solicite nem revele segredos."""
-            payload = {
-              "model": "gpt-4.1-mini",
-              "messages": [
-                {"role":"system","content":"Você é um agente especialista com identidade própria dentro do IMPÉRIO DIGITAL PRO. Trabalhe apenas na sua especialidade e colabore com os resultados anteriores. Seja rigoroso e transparente."},
-                {"role":"user","content":prompt}
-              ],
-              "temperature":0.25
-            }
-            req = urllib.request.Request(
-              "https://api.openai.com/v1/chat/completions",
-              data=json.dumps(payload).encode(),
-              headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"],"Content-Type":"application/json"},
-              method="POST"
-            )
-            try:
-              with urllib.request.urlopen(req, timeout=120) as response:
-                data=json.loads(response.read())
-              answer=data["choices"][0]["message"]["content"]
-              if not answer.strip():
-                raise RuntimeError("Resposta vazia")
-            except Exception as e:
-              print(f"Falha no agente {name}: {e}", file=sys.stderr)
-              raise
-            report += ["", f"### {name}", answer]
-            previous += "\n\n" + name + ":\n" + answer
-            print(f"Concluído {number}/{len(agents)}: {name}")
-            time.sleep(0.5)
+          report = [
+            "# Relatório executivo — Império Digital Pro",
+            f"**Modelo:** {MODEL}  |  **Modo:** {MODE}  |  **Especialistas:** {len(AGENTS)}",
+            "", "## Objetivo", TASK, "", "## Entregas por especialista"
+          ]
+          prior = []
+          for i, (name, role) in enumerate(AGENTS, 1):
+              context = "\n\n".join(prior[-8:]) or "Nenhuma análise anterior."
+              prompt = f"""
+          PROJETO: IMPÉRIO DIGITAL PRO
+          ESPECIALISTA: {name}
+          ESCOPO: {role}
+          OBJETIVO DO TRABALHO: {TASK}
+
+          CONTEXTO E DECISÕES ANTERIORES (use criticamente; corrija contradições):
+          {context}
+
+          PADRÃO OBRIGATÓRIO:
+          1. Diagnóstico específico, não genérico.
+          2. Plano de ação numerado, com entregáveis concretos.
+          3. Exemplos, modelos, cálculos ou trechos técnicos quando pertinentes.
+          4. Dependências, riscos e alternativas de baixo custo.
+          5. Critérios objetivos de aceite e testes.
+          6. Separe FATOS FORNECIDOS, HIPÓTESES e RECOMENDAÇÕES.
+          7. Aponte dados que faltam; não os invente.
+          8. Não diga que executou ações externas sem evidência.
+          9. Proteja dados pessoais, credenciais, orçamento e consentimento.
+          Responda em português brasileiro, com profundidade profissional e foco na tarefa.
+          """
+              answer = ask(
+                "Você é um especialista sênior. Seja preciso, crítico, prático e completo. "
+                "Não invente fatos, pesquisas, vendas, fontes ou resultados. Não revele segredos.",
+                prompt, 1600)
+              section = f"### {name}\n\n{answer}"
+              report += ["", section]
+              prior.append(section)
+              pathlib.Path("resultado").joinpath(f"agente-{i:02d}.md").write_text(section, encoding="utf-8")
+              print(f"Concluído {i}/{len(AGENTS)}: {name}")
+
+          all_work = "\n\n".join(prior)
+          audit = ask(
+            "Você é auditor independente de qualidade, segurança e consistência. Não elogie por padrão. "
+            "Procure falhas, contradições, lacunas, riscos e afirmações sem evidência.",
+            f"""Audite o trabalho abaixo para a tarefa: {TASK}
+          Verifique: atendimento ao objetivo, consistência entre agentes, precisão, viabilidade,
+          custos ocultos, segurança, privacidade, requisitos legais/plataformas, testes ausentes
+          e qualquer promessa sem evidência.
+          Entregue: (A) bloqueadores, (B) correções obrigatórias, (C) melhorias recomendadas,
+          (D) checklist de aceite. Se não houver evidência, marque como NÃO VERIFICADO.
+          TRABALHO:
+          {all_work}""", 2200)
+          report += ["", "## Auditoria independente — Guardião", audit]
+          pathlib.Path("resultado/auditoria.md").write_text(audit, encoding="utf-8")
+
+          final = ask(
+            "Você é Atlas, diretor executivo. Consolide sem apagar ressalvas do auditor. "
+            "Priorize execução realista e declare o que ainda não foi feito.",
+            f"""Tarefa: {TASK}
+          Produza plano executivo final com: decisão recomendada, entregáveis, sequência P0/P1/P2,
+          responsáveis por especialidade, critérios de aceite, riscos, orçamento/custos conhecidos
+          e desconhecidos, próximos passos e status REAL de cada item. Não marque nada como concluído
+          apenas por ter sido sugerido.
+          ANÁLISES:
+          {all_work}
+          AUDITORIA:
+          {audit}""", 2200)
+          report += ["", "## Síntese executiva — Atlas", final]
           pathlib.Path("resultado/relatorio-agentes.md").write_text("\n".join(report), encoding="utf-8")
           pathlib.Path("resultado/status-execucao.txt").write_text(
-            f"SUCESSO: {len(agents)} agentes responderam. Modo={mode}.", encoding="utf-8")
-          print(f"Equipe concluída: {len(agents)} agentes.")
+            f"SUCESSO: {len(AGENTS)} especialistas + auditoria + síntese. Modelo={MODEL}; modo={MODE}. "
+            "Relatório é análise/planejamento; ações externas não são executadas automaticamente.",
+            encoding="utf-8")
+          print("Equipe, auditoria e síntese concluídas.")
           PY
           python3 /tmp/run_agents.py
 
-      - name: Disponibilizar relatório e status
+      - name: Disponibilizar relatório e arquivos individuais
         uses: actions/upload-artifact@v4
         with:
           name: relatorio-imperio-digital-pro-19-agentes
