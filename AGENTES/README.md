@@ -1,21 +1,47 @@
-# Central de Agentes — IMPÉRIO DIGITAL PRO
+# Central de 19 Agentes — IMPÉRIO DIGITAL PRO
 
-Esta pasta contém dez perfis especializados e um protocolo de coordenação. Eles são instruções e papéis de trabalho, não dez serviços de IA independentes já hospedados.
+Esta equipe contém 19 perfis com nomes, especialidades e instruções próprias. O workflow em `.github/workflows/agentes-ia.yml` os executa sequencialmente por API quando for acionado manualmente e a chave estiver configurada. Não são 19 contas independentes nem processos 24/7.
 
-## Equipe
-1. [Direção e Estratégia](01_DIRECAO_E_ESTRATEGIA.md) — prioridades e decisões.
-2. [Pesquisa e Clientes](02_PESQUISA_E_CLIENTES.md) — problemas reais e feedback.
-3. [Produtos Digitais](03_PRODUTOS_DIGITAIS.md) — ebooks, kits e modelos.
-4. [Planilhas e Dados](04_PLANILHAS_E_DADOS.md) — cálculos e controles.
-5. [Tecnologia e IA](05_TECNOLOGIA_E_IA.md) — protótipos e automações.
-6. [Marketing e Conteúdo](06_MARKETING_E_CONTEUDO.md) — conteúdo e audiência.
-7. [Vendas e Oferta](07_VENDAS_E_OFERTA.md) — oferta, página e FAQ.
-8. [Qualidade e Suporte](08_QUALIDADE_E_SUPORTE.md) — testes e atendimento.
-9. [Operações e Projetos](09_OPERACOES_E_PROJETOS.md) — tarefas e processos.
-10. [Custos e Conformidade](10_FINANCAS_E_CONFORMIDADE.md) — custos e riscos.
+| # | Nome | Especialidade |
+| 01 | **Atlas** | Direção e Estratégia |
+| 02 | **Nexo** | Pesquisa e Clientes |
+| 03 | **Prisma** | Produtos Digitais |
+| 04 | **Delta** | Planilhas e Dados |
+| 05 | **Byte** | Tecnologia e IA |
+| 06 | **Viral** | Marketing e Conteúdo |
+| 07 | **Vértice** | Vendas e Oferta |
+| 08 | **Guardião** | Qualidade e Suporte |
+| 09 | **Fluxo** | Operações e Projetos |
+| 10 | **Balanço** | Finanças e Conformidade |
+| 11 | **Luma** | Identidade de Marca |
+| 12 | **Radar** | SEO e Descoberta |
+| 13 | **Pulso** | Redes Sociais |
+| 14 | **Frame** | Vídeo e Criativos |
+| 15 | **Clareza** | Copywriting |
+| 16 | **Órbita** | Funil e Jornada |
+| 17 | **Amparo** | Experiência do Cliente |
+| 18 | **Métrica** | Dados e Desempenho |
+| 19 | **Ponte** | Parcerias e Comunidade |
 
-## Como usar
-Copie o prompt do agente relevante para uma conversa de trabalho e forneça a tarefa e os arquivos necessários. Para tarefas maiores, use a Central de Comando para dividir o trabalho e peça ao Agente 08 para revisar a entrega. A conversa atual pode coordenar esses papéis, mas não mantém dez agentes autônomos executando em paralelo.
+## Como trabalham
+1. A tarefa é enviada à Central.
+2. Os agentes selecionados trabalham em sequência.
+3. Cada agente recebe o contexto anterior e acrescenta sua análise.
+4. O resultado é reunido em um relatório Markdown.
+5. O responsável humano revisa recomendações antes de qualquer publicação, cobrança ou ação externa.
 
-## Próxima evolução
-Uma aplicação com agentes reais precisaria de um backend/orquestrador, modelo de IA via API, armazenamento seguro, autenticação, limites de uso, logs, hospedagem e testes. Isso pode gerar custos e exige proteção de chaves e dados. Não publicar credenciais no GitHub.
+## Modos
+- `equipe-completa`: executa os 19 agentes.
+- `estrategia-e-vendas`: equipe reduzida para estratégia e comercial.
+- `produto-e-planilhas`: equipe reduzida para produto e ferramentas.
+- `marketing`: equipe de marca, conteúdo, redes, vídeo, copy, funil e métricas.
+
+## Ativação real
+- O segredo `OPENAI_API_KEY` deve ser adicionado em GitHub → Settings → Secrets and variables → Actions.
+- A chave não deve ser compartilhada em chats, commits, arquivos públicos ou capturas.
+- Cada execução consome API conforme uso e pode gerar cobrança. Defina limites de gastos com um responsável adulto.
+- Acesse Actions → Central de 19 Agentes IA → Run workflow.
+- Após concluir, baixe o artefato `relatorio-imperio-digital-pro-19-agentes`.
+
+## Limites
+O workflow é manual e sequencial, não opera 24 horas, não cria perfis sociais, não envia mensagens e não publica conteúdo automaticamente. As saídas são rascunhos e análises que precisam de revisão humana. Nunca inventar vendas, clientes, entrevistas ou resultados.
