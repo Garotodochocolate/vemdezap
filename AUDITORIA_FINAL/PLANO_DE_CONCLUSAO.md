@@ -14,7 +14,7 @@ O projeto tem uma base pública publicada e materiais úteis em formato web. Ain
 
 | Item | Estado | Evidência / limite |
 |---|---|---|
-| GitHub Pages | **Última versão parcialmente pendente** | Workflow nº 95 teve implantação concluída com sucesso. A execução nº 99 montou e enviou o artefato, mas falhou na etapa deploy-pages por resposta da API indicando zero artefatos; reexecução solicitada e aguardando resultado. As alterações mais recentes só estarão no ar após implantação bem-sucedida. |
+| GitHub Pages | **Publicado e confirmado** | Workflow nº 100 terminou com sucesso e o workflow `pages build and deployment` nº 103 também terminou com sucesso. As etapas `Preparar site`, `Publicar site`, `Build with Jekyll`, `Upload artifact` e `Deploy to GitHub Pages` foram concluídas com sucesso para o commit `24b8555d719a13ddec2155c194217680c3224cb3`. |
 | Página inicial | **No repositório** | `index.html` está na raiz e foi incluído no artefato do Pages. |
 | Catálogo | **No repositório** | `catalogo.html` apresenta guias, ferramentas e link de checkout. |
 | Ferramentas | **No repositório** | `ferramentas.html` contém calculadora, ponto de equilíbrio, calendário, descrição e respostas. |
@@ -177,6 +177,6 @@ O workflow `.github/workflows/agentes-ia.yml` está preparado para:
 - As capturas da conta Kiwify fornecidas na conversa mostram os quatro anexos e o conteúdo marcado como **Publicado**. Isso comprova a publicação da aula e a presença dos anexos no editor, mas não comprova o acesso do comprador nem o fluxo completo pós-pagamento.
 - Os dois arquivos `LEIA-ME_CADASTRO_KIWIFY.txt` e sua cópia foram lidos. Ambos listam os mesmos quatro arquivos e incluem corretamente a ressalva de que a entrega precisa ser testada. Há duplicidade de arquivo, sem diferença de conteúdo.
 - Os binários PDF/XLSX do pacote de entrega não estão disponíveis no repositório GitHub nem como arquivos acessíveis nesta sessão para inspeção interna de conteúdo, fórmulas, layout ou integridade. As capturas da Kiwify mostram nomes e anexos, mas não substituem abrir cada arquivo. Portanto, a revisão interna desses quatro binários permanece **NÃO VERIFICADA**.
-- O workflow nº 99 falhou após upload do artefato, na consulta do artefato pelo `deploy-pages` (retorno: zero artefatos encontrados). A reexecução foi solicitada; confirmar o resultado antes de afirmar que a versão mais recente foi publicada.
+- O workflow nº 99 foi cancelado durante a recuperação. A nova execução nº 100 e o deploy nº 103 concluíram com sucesso no commit `24b8555d719a13ddec2155c194217680c3224cb3`.
 
-**Conclusão:** a aula Kiwify está marcada como publicada e os anexos aparecem no editor. A estrutura HTML e seus links locais passaram pela conferência estática. O estado de implantação do último commit está pendente de reexecução; o conteúdo binário dos quatro materiais, a pré-visualização como aluno, o checkout e a entrega após compra ainda precisam de teste real. O projeto não deve ser anunciado como operação comercial totalmente pronta até esses pontos serem confirmados.
+**Conclusão:** a aula Kiwify está marcada como publicada e os anexos aparecem no editor. A estrutura HTML e seus links locais passaram pela conferência estática. A implantação do commit mais recente foi confirmada como bem-sucedida; o conteúdo binário dos quatro materiais, a pré-visualização como aluno, o checkout e a entrega após compra ainda precisam de teste real. O projeto não deve ser anunciado como operação comercial totalmente pronta até esses pontos serem confirmados.
